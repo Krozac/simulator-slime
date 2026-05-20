@@ -1,0 +1,185 @@
+{
+  "entities": [
+    {
+      "id": "SlimeEntity",
+      "filename": "ent_slime",
+      "description": "Entité représentant une particule de slime mold qui se déplace dans un champ de phéromones et laisse des traces.",
+      "description_en": "Entity representing a slime mold particle that moves through a pheromone field and deposits trails.",
+      "dependencies": [
+        "SlimeComponent",
+        "PositionComponent",
+        "HeadingComponent",
+        "SensorComponent",
+        "TrailEmitterComponent",
+        "DrawComponent"
+      ]
+    }
+  ],
+
+  "systems": [
+    {
+      "id": "SensorSystem",
+      "filename": "sys_sensor",
+      "description": "Système qui lit le champ de phéromones dans plusieurs directions pour influencer la direction des entités.",
+      "description_en": "System that samples the pheromone field in multiple directions to steer entity movement.",
+      "dependencies": [
+        "PositionComponent",
+        "HeadingComponent",
+        "SensorComponent",
+        "TrailField"
+      ]
+    },
+
+    {
+      "id": "MovementSystem",
+      "filename": "sys_movement",
+      "description": "Système qui déplace les entités selon leur direction et vitesse avec gestion du wrapping spatial.",
+      "description_en": "System that moves entities based on heading and speed with toroidal wrapping.",
+      "dependencies": [
+        "PositionComponent",
+        "HeadingComponent"
+      ]
+    },
+
+    {
+      "id": "TrailDepositSystem",
+      "filename": "sys_trail_deposit",
+      "description": "Système qui dépose des phéromones dans le champ en fonction des déplacements des entités.",
+      "description_en": "System that deposits pheromones into the field based on entity movement.",
+      "dependencies": [
+        "PositionComponent",
+        "TrailEmitterComponent",
+        "TrailField"
+      ]
+    },
+
+    {
+      "id": "TrailDiffusionSystem",
+      "filename": "sys_trail_diffusion",
+      "description": "Système qui diffuse les phéromones dans le champ pour créer des gradients naturels.",
+      "description_en": "System that diffuses pheromones across the field to create smooth gradients.",
+      "dependencies": [
+        "TrailField"
+      ]
+    },
+
+    {
+      "id": "TrailEvaporationSystem",
+      "filename": "sys_trail_evaporation",
+      "description": "Système qui réduit progressivement l'intensité des phéromones pour éviter la saturation.",
+      "description_en": "System that gradually reduces pheromone intensity to prevent saturation.",
+      "dependencies": [
+        "TrailField"
+      ]
+    },
+
+    {
+      "id": "DrawSystem",
+      "filename": "sys_draw",
+      "description": "Système qui affiche à la fois les entités slime et le champ de phéromones.",
+      "description_en": "System that renders both slime entities and the pheromone field.",
+      "dependencies": [
+        "PositionComponent",
+        "DrawComponent",
+        "TrailField"
+      ]
+    }
+  ],
+
+  "components": [
+    {
+      "id": "SlimeComponent",
+      "filename": "cmp_slime",
+      "description": "Marqueur logique pour les entités de type slime.",
+      "description_en": "Marker component for slime-type entities.",
+      "dependencies": []
+    },
+
+    {
+      "id": "PositionComponent",
+      "filename": "cmp_position",
+      "description": "Position dans l'espace 2D.",
+      "description_en": "2D spatial position component.",
+      "dependencies": []
+    },
+
+    {
+      "id": "HeadingComponent",
+      "filename": "cmp_heading",
+      "description": "Direction et vitesse de déplacement.",
+      "description_en": "Movement direction and speed.",
+      "dependencies": []
+    },
+
+    {
+      "id": "SensorComponent",
+      "filename": "cmp_sensor",
+      "description": "Paramètres des capteurs utilisés pour lire les gradients de phéromones.",
+      "description_en": "Sensor parameters used to read pheromone gradients.",
+      "dependencies": []
+    },
+
+    {
+      "id": "TrailEmitterComponent",
+      "filename": "cmp_trail_emitter",
+      "description": "Définit la force de dépôt de phéromones.",
+      "description_en": "Defines pheromone deposition strength.",
+      "dependencies": []
+    },
+
+    {
+      "id": "DrawComponent",
+      "filename": "cmp_draw",
+      "description": "Définit comment une entité est rendue visuellement.",
+      "description_en": "Defines how an entity is visually rendered.",
+      "dependencies": []
+    }
+  ],
+
+  "options": [
+    {
+      "id": "slime_count",
+      "type": "range",
+      "label": "Slime particles",
+      "min": 10,
+      "max": 5000,
+      "step": 10,
+      "default": 1000,
+      "locked": true
+    },
+    {
+      "id": "trail_diffusion",
+      "type": "range",
+      "label": "Diffusion strength",
+      "min": 0,
+      "max": 1,
+      "step": 0.01,
+      "default": 0.2,
+      "locked": true
+    },
+    {
+      "id": "trail_evaporation",
+      "type": "range",
+      "label": "Evaporation rate",
+      "min": 0,
+      "max": 0.1,
+      "step": 0.001,
+      "default": 0.02,
+      "locked": true
+    },
+    {
+      "id": "cursor_emitter",
+      "type": "checkbox",
+      "label": "Cursor pheromone emitter",
+      "default": true,
+      "locked": true
+    },
+    {
+      "id": "show_fps",
+      "type": "checkbox",
+      "label": "Show FPS",
+      "default": false,
+      "locked": true
+    }
+  ]
+}
